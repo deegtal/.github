@@ -1,0 +1,68 @@
+name: Bug
+description: Something does not work as intended
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Summary first.** The top part should let anyone get the gist in 30 seconds. Everything under *Details* is optional.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: One or two sentences. What happens, and what should happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Who or what is affected, and how often?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Could this affect a result shown to clinicians, or patient data?
+      description: If yes or not sure, the QMS owner checks whether a risk record is needed.
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: input
+    id: links
+    attributes:
+      label: Related requirements, risks and tickets
+      placeholder: "SRS-015, R-008"
+
+  - type: markdown
+    attributes:
+      value: "---\n### Details (optional)"
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and version
+      description: Software version or commit, browser, site, file format.
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots, example files
+      description: Do not attach patient-identifiable data.
+
+  - type: textarea
+    id: cause
+    attributes:
+      label: Suspected cause

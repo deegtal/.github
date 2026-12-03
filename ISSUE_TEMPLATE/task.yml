@@ -1,0 +1,46 @@
+name: Task
+description: A piece of work that is not a feature or a bug (analysis, data check, set-up)
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Summary first.** The top part should let anyone get the gist in 30 seconds. Everything under *Details* is optional.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One or two sentences. What needs to be done, and why?
+    validations:
+      required: true
+
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: One to three checkable criteria, for example the report or file that will exist.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+
+  - type: input
+    id: links
+    attributes:
+      label: Related requirements, risks and tickets
+      placeholder: "SRS-001; data check for #29"
+
+  - type: markdown
+    attributes:
+      value: "---\n### Details (optional)"
+
+  - type: textarea
+    id: background
+    attributes:
+      label: Background and context
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
