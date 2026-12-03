@@ -1,0 +1,69 @@
+name: Feature
+description: New or changed behaviour of the product
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Summary first.** The top part should let anyone get the gist in 30 seconds. Everything under *Details* is optional and can be as long as needed.
+        Status, owner, priority and dates go in the board fields, not here. Post progress, results and decisions as comments.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One or two sentences. What should change, and why?
+    validations:
+      required: true
+
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: One to three checkable acceptance criteria.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+
+  - type: input
+    id: links
+    attributes:
+      label: Related requirements, risks and tickets
+      description: QMS IDs this work implements or affects, and blocking tickets.
+      placeholder: "SRS-012, R-004; blocked by #45"
+
+  - type: markdown
+    attributes:
+      value: "---\n### Details (optional)"
+
+  - type: textarea
+    id: background
+    attributes:
+      label: Background and context
+
+  - type: textarea
+    id: approach
+    attributes:
+      label: Approach and options considered
+
+  - type: textarea
+    id: technical-notes
+    attributes:
+      label: Technical notes
+      description: Design, data, models, interfaces.
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and risks
+
+  - type: textarea
+    id: testing
+    attributes:
+      label: How to test or check it
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
