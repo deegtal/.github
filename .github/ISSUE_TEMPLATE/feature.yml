@@ -29,9 +29,42 @@ body:
   - type: input
     id: links
     attributes:
-      label: Related requirements, risks and tickets
-      description: QMS IDs this work implements or affects, and blocking tickets.
-      placeholder: "SRS-012, R-004; blocked by #45"
+      label: Related user needs, requirements, risks and tickets
+      description: QMS IDs this work implements or affects, and blocking tickets. New behaviour needs a requirement (SRS) in dEEGtal-QMS.
+      placeholder: "UN-003, SRS-012, R-004; blocked by #45"
+
+  - type: markdown
+    attributes:
+      value: "---\n### Change impact (IEC 62304 §6, §8.2; ISO 13485 §7.3.9)"
+
+  - type: dropdown
+    id: released
+    attributes:
+      label: Does this change software that is already released?
+      options:
+        - "No, not released yet"
+        - "Yes"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: regulatory-impact
+    attributes:
+      label: Could this need a regulatory assessment?
+      description: For example a change to the intended use, the clinical output, the AI model or its performance, or cybersecurity. If yes or not sure, the QMS owner assesses it (possible FDA or MDR significant change).
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: regression
+    attributes:
+      label: Regression scope
+      description: What else could be affected, and which verification tests must be re-run.
 
   - type: markdown
     attributes:

@@ -35,10 +35,32 @@ body:
     validations:
       required: true
 
+  - type: dropdown
+    id: security
+    attributes:
+      label: Could this be a security vulnerability?
+      description: Unauthorised access, data exposure, tampering. If yes or not sure, do not post exploit details publicly; the QMS owner handles it as a security issue.
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Affected version
+      description: Released version, or commit/branch if not released.
+      placeholder: "v1.4.0, or di-frontend@a1b2c3d"
+    validations:
+      required: true
+
   - type: input
     id: links
     attributes:
       label: Related requirements, risks and tickets
+      description: The requirement (SRS) the bug violates, related risks and tickets.
       placeholder: "SRS-015, R-008"
 
   - type: markdown
@@ -53,8 +75,8 @@ body:
   - type: textarea
     id: environment
     attributes:
-      label: Environment and version
-      description: Software version or commit, browser, site, file format.
+      label: Environment
+      description: Browser, site, file format, deployment.
 
   - type: textarea
     id: evidence
@@ -62,7 +84,23 @@ body:
       label: Logs, screenshots, example files
       description: Do not attach patient-identifiable data.
 
+  - type: markdown
+    attributes:
+      value: "---\n### Problem resolution (filled in by the team before closing, IEC 62304 §9)"
+
   - type: textarea
     id: cause
     attributes:
-      label: Suspected cause
+      label: Investigation and root cause
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: Fix and fix verification
+      description: Pull request(s), version that contains the fix, and how the fix was verified.
+
+  - type: textarea
+    id: regression
+    attributes:
+      label: Regression tests
+      description: Verification tests re-run or added (test IDs), and result.
